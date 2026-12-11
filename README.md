@@ -7,6 +7,9 @@
 *I like the parts of software nobody sees: the services, message brokers, and databases that have to keep working at 3 AM.*
 
 <p>
+  <a href="https://akshat-rauthan.vercel.app/">
+    <img src="https://img.shields.io/badge/Portfolio-Live-00B7FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
+  </a>
   <a href="https://akshatrauthan.github.io/Dev-Akshat-Resumes/AkshatRauthan.pdf">
     <img src="https://img.shields.io/badge/Resume-PDF-E23636?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume" />
   </a>

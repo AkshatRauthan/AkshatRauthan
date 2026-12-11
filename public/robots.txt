@@ -26,4 +26,4 @@ Allow: /
 User-agent: Gemini
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://akshat-rauthan.vercel.app/sitemap.xml

@@ -4,13 +4,13 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-    <loc>/</loc>
+    <loc>https://akshat-rauthan.vercel.app/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/spiderman-reveal</loc>
+    <loc>https://akshat-rauthan.vercel.app/spiderman-reveal</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
