@@ -2,7 +2,7 @@
 
 # Hey, I'm Akshat Rauthan 👋
 
-### Ex-Founding Engineer @ [TradyLytics](https://www.tradylytics.in) · Backend, Distributed Systems & Low-Level Engineer
+### Ex-Founding Engineer @TradyLytics · Backend, Distributed Systems & Low-Level Engineer
 
 *I like the parts of software nobody sees: the services, message brokers, and databases that have to keep working at 3 AM.*
 
