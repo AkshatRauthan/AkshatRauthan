@@ -1,0 +1,256 @@
+[
+  {
+    "id": "Issue #01",
+    "title": "AeroLink",
+    "tagline": "Distributed flight-booking backend engineering playground.",
+    "overview": "A backend engineering playground built around the real-world failure modes of a flight-booking system—handling concurrent seat reservations, idempotent retries, outbox/broker outages, read-replica scaling, and sharded microservices.",
+    "features": [
+      "Concurrent seat reservation handling and race-condition safety rails",
+      "Event-driven messaging with Kafka, RabbitMQ, and DLQ retry pipelines",
+      "gRPC service-to-service communication and sharded MySQL with read replicas",
+      "Redis caching, Knex migrations, and Prometheus + Winston observability"
+    ],
+    "technologies": ["TypeScript", "Node.js", "gRPC", "Kafka", "RabbitMQ", "MySQL", "Redis", "Kubernetes"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/AeroLink/tree/dev",
+      "live": null
+    },
+    "categories": ["fullstack"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #02",
+    "title": "Vault",
+    "tagline": "Cryptographic document signing and visual tamper detection.",
+    "overview": "A document integrity system where users sign PDF, Word, Excel, and PowerPoint files, preserve cryptographic Merkle-tree proofs of their original state, and later verify documents to pinpoint exact modified sections.",
+    "features": [
+      "Cryptographic signing and Merkle-tree proof generation for PDF, DOCX, XLSX, and PPTX",
+      "Visual tamper detection highlighting the exact modified parts of a document",
+      "Team co-signing workflows backed by OpenBao secrets and key management",
+      "Containerized architecture with MongoDB, Redis, Docker, and Kubernetes"
+    ],
+    "technologies": ["TypeScript", "React", "Node.js", "MongoDB", "Redis", "OpenBao", "Merkle Trees", "Docker"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/Vault",
+      "live": null
+    },
+    "categories": ["fullstack"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #03",
+    "title": "TubeToMd",
+    "tagline": "Turn YouTube or uploaded videos into AI study notes & mind maps.",
+    "overview": "Extracts transcripts from YouTube videos or user-uploaded videos via in-browser FFmpeg.wasm and Groq Whisper, then leverages NVIDIA NIM (Llama 3.3 70B) to generate summaries, detailed notes, mind maps, flowcharts, flashcards, and a RAG-powered Q&A chat.",
+    "features": [
+      "Automatic YouTube transcript extraction and in-browser FFmpeg.wasm + Groq Whisper transcription",
+      "6 AI study formats: Summaries, Detailed Notes, Mind Maps, Flowcharts, Flashcards, and Study Guides",
+      "RAG-powered Q&A chat grounded in the video transcript with 7 summary personas",
+      "Multi-language transcript translation across 20 languages"
+    ],
+    "technologies": ["TypeScript", "React", "Python", "RAG", "Llama 3.3", "Groq Whisper", "FFmpeg.wasm", "Docker"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/TubeToMd",
+      "live": "https://tube-to-md.vercel.app"
+    },
+    "categories": ["fullstack", "aiml"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #04",
+    "title": "Smart HealthCare System",
+    "tagline": "Full-stack Next.js healthcare platform with AI triage.",
+    "overview": "A modern healthcare web application built with Next.js 15 and React 19, featuring secure Clerk authentication, Drizzle ORM with Neon serverless PostgreSQL, and an interactive patient-doctor assistant workflow.",
+    "features": [
+      "Next.js 15 App Router architecture with React 19 and Tailwind CSS v4",
+      "Secure user authentication and session management via Clerk",
+      "Type-safe database persistence using Drizzle ORM and Neon serverless PostgreSQL",
+      "Accessible UI built with Radix UI primitives and Motion animations"
+    ],
+    "technologies": ["Next.js 15", "TypeScript", "React 19", "Clerk", "Drizzle ORM", "Neon PostgreSQL", "Tailwind CSS"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/smart-healthcare-system",
+      "live": null
+    },
+    "categories": ["fullstack"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #05",
+    "title": "PixelPing",
+    "tagline": "Email read-receipt tracker with MV3 extension & TS backend.",
+    "overview": "A full-stack email tracking system pairing a Manifest V3 Chrome extension that injects a tracking toggle into Gmail's compose menu with a TypeScript/Node.js backend server for tracking pixel events and read receipts.",
+    "features": [
+      "Manifest V3 Chrome extension built with Vite, React, and TypeScript",
+      "Gmail content script injecting an Enable Tracking toggle into compose menus",
+      "Typed background/content message passing for webmail tab and tracking events",
+      "Dedicated Node.js + TypeScript backend API for pixel tracking and read receipts"
+    ],
+    "technologies": ["TypeScript", "React", "Chrome MV3", "Node.js", "Express", "Vite", "Helmet"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/PixelPing-Extension",
+      "secondaryGithub": {
+        "label": "Backend Source",
+        "url": "https://github.com/AkshatRauthan/PixelPing-Backend"
+      },
+      "live": null
+    },
+    "categories": ["fullstack"],
+    "platform": "extension"
+  },
+  {
+    "id": "Issue #06",
+    "title": "GitHub Profile Analyser",
+    "tagline": "Recruiter workspace to analyze, rank, and compare GitHub devs.",
+    "overview": "Turns public GitHub profiles into a structured screening workspace—combining a Node.js/Prisma/MySQL backend (REST + GraphQL GitHub APIs) with a React 19 dashboard for persona-based ranking, activity heatmaps, and side-by-side candidate comparisons.",
+    "features": [
+      "Analyzes public GitHub profiles via GitHub REST and GraphQL APIs",
+      "Role-specific persona scoring, activity heatmaps, and repo quality breakdown",
+      "Side-by-side candidate comparison, saved profiles, and screening leaderboards",
+      "React 19 + Zustand + Recharts frontend backed by Node.js, Express, Prisma, and MySQL"
+    ],
+    "technologies": ["TypeScript", "React 19", "Node.js", "Prisma", "MySQL", "GraphQL", "Zustand", "Recharts"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/Github-Profile-Analyser-Frontend",
+      "secondaryGithub": {
+        "label": "Backend Source",
+        "url": "https://github.com/AkshatRauthan/GitHub-Profile-Analyser-Backend"
+      },
+      "live": "https://github-profile-analyser-eight.vercel.app"
+    },
+    "categories": ["fullstack"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #07",
+    "title": "Blink",
+    "tagline": "Privacy-first, 100% offline cross-platform file sharing.",
+    "overview": "A high-performance, fully offline file-sharing application bridging Android, Windows, and Linux with an AirDrop-like radar discovery UI, zero internet dependency, and a hybrid LAN / WebRTC / Wi-Fi transfer engine.",
+    "features": [
+      "100% offline local transfers across Android, Windows, and Linux—no login required",
+      "Hybrid protocol engine dynamically switching between LAN, WebRTC, and Wi-Fi",
+      "Ultra low-power BLE discovery, live directory sync, built-in chat, and group sharing",
+      "Parallel multi-file transfers at full Wi-Fi speed with offline key exchange"
+    ],
+    "technologies": ["Flutter", "Dart", "WebRTC", "mDNS", "C++", "Kotlin", "HTTPS"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/Blink",
+      "live": null
+    },
+    "categories": ["mobile"],
+    "platform": "flutter"
+  },
+  {
+    "id": "Issue #08",
+    "title": "RedStream",
+    "tagline": "Blood donation management and donor-matching web platform.",
+    "overview": "A full-stack web application connecting blood donors and recipients, featuring donor eligibility checks, registration and authentication flows, contact requests, and a management dashboard.",
+    "features": [
+      "Donor registration, login/logout authentication, and personal dashboard",
+      "Eligibility screening (Can You Donate) and awareness guides",
+      "PHP and SQL backend connection handling donor records and contact inquiries",
+      "Responsive multi-page interface built with HTML, CSS, and JavaScript"
+    ],
+    "technologies": ["HTML", "CSS", "JavaScript", "PHP", "SQL"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/RedStream",
+      "live": null
+    },
+    "categories": ["fullstack"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #09",
+    "title": "Scott",
+    "tagline": "Ultra-low-memory offline Speech-To-Text for Ubuntu Wayland.",
+    "overview": "Offline voice dictation for Linux written in Go. Press a shortcut, speak, and words are typed directly into the focused window via ydotool and /dev/uinput—running entirely on CPU with on-demand whisper.cpp model loading under 500 MB RAM.",
+    "features": [
+      "100% offline CPU inference via quantized 56 MB whisper.cpp model (~5x real-time)",
+      "Loads model on demand and frees memory when idle to keep RAM under 500 MB",
+      "Works across browsers, editors, and terminals on Wayland & X11 via ydotool (/dev/uinput)",
+      "Modular Go pipeline with built-in latency, RAM, and CPU benchmarks"
+    ],
+    "technologies": ["Go", "whisper.cpp", "Wayland", "ydotool", "Linux", "VAD"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/Scott",
+      "live": null
+    },
+    "categories": ["linux"],
+    "platform": "linux"
+  },
+  {
+    "id": "Issue #10",
+    "title": "Scrollshot",
+    "tagline": "Native cross-platform scrolling screenshot capture for Linux & Windows.",
+    "overview": "A native Go CLI tool that captures long, scrollable content—web pages, code editors, chat logs, and documentation—into a single continuous image, built specifically to solve the GNOME Wayland gap where wlr-layer-shell tools fail.",
+    "features": [
+      "Works natively on GNOME Wayland (Mutter) without requiring wlr-layer-shell",
+      "Captures full-page continuous screenshots of scrollable UIs, docs, and editors",
+      "Designed for both UI/UX documentation and agentic coding visual QA loops",
+      "Lightweight native Go binary supporting Linux and Windows desktops"
+    ],
+    "technologies": ["Go", "Linux", "Wayland", "GNOME", "Windows", "CLI"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/ScrollShot",
+      "live": null
+    },
+    "categories": ["linux"],
+    "platform": "linux"
+  },
+  {
+    "id": "Issue #11",
+    "title": "FakeGuard AI",
+    "tagline": "Hybrid NLP + Knowledge Graph fake news detector (99.48% accuracy).",
+    "overview": "An AI-powered full-stack application that classifies news articles using a Passive-Aggressive Classifier and Knowledge Graph verification trained on 44,898 articles, served via FastAPI and React 18 on Hugging Face Spaces.",
+    "features": [
+      "99.48% classification accuracy trained on a 44,898-article dataset",
+      "Hybrid NLP (Passive-Aggressive Classifier) combined with Knowledge Graph analysis",
+      "FastAPI Python inference backend paired with a React 18 + TypeScript UI",
+      "Containerized with Docker and deployed live on Hugging Face Spaces"
+    ],
+    "technologies": ["Python", "NLP", "Knowledge Graph", "FastAPI", "React 18", "Docker", "Scikit-learn"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/fake-news-detection-using-nlp",
+      "live": "https://kanika-sharma-fakeguard-fake-news-detection-using-nlp.hf.space/"
+    },
+    "categories": ["aiml"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #12",
+    "title": "MarketPulse AI",
+    "tagline": "Next-day AAPL trend prediction with ML ensembles & CNN+LSTM+Attention.",
+    "overview": "Predicts next-day AAPL stock price direction by combining Random Forest / ML ensembles with a TensorFlow CNN + LSTM + Attention deep learning pipeline, surfaced through a FastAPI + React 18 web dashboard on Hugging Face Spaces.",
+    "features": [
+      "Hybrid CNN + LSTM + Attention deep learning pipeline in TensorFlow",
+      "Comparative ML ensemble modeling with scikit-learn Random Forest",
+      "FastAPI inference service connected to an interactive React 18 dashboard",
+      "Dockerized deployment running live on Hugging Face Spaces"
+    ],
+    "technologies": ["Python", "TensorFlow", "CNN-LSTM-Attention", "Scikit-learn", "FastAPI", "React 18", "Docker"],
+    "links": {
+      "github": "https://github.com/AkshatRauthan/stock-market-trend-analysis/",
+      "live": "https://kanika-sharma-marketpulse-stock-market-trend-analysis.hf.space/"
+    },
+    "categories": ["aiml"],
+    "platform": "web"
+  },
+  {
+    "id": "Issue #13",
+    "title": "Customer Sentiment Analysis",
+    "tagline": "DistilBERT fine-tuned sentiment pipeline on 1.8M Amazon reviews.",
+    "overview": "A customer sentiment detection pipeline classifying product reviews into positive, negative, or neutral by fine-tuning a DistilBERT Transformer model on a filtered, high-quality dataset of 1.8 million Amazon Customer Reviews.",
+    "features": [
+      "Fine-tuned DistilBERT Transformer for 3-class sentiment classification (Positive, Negative, Neutral)",
+      "Data filtering and preprocessing pipeline over 1.8M high-quality Amazon Customer Reviews",
+      "End-to-end NLP tokenization, training, and evaluation workflow"
+    ],
+    "technologies": ["Python", "DistilBERT", "Transformers", "PyTorch", "NLP", "Hugging Face"],
+    "links": {
+      "github": "#",
+      "live": null
+    },
+    "categories": ["aiml"],
+    "platform": "web"
+  }
+]

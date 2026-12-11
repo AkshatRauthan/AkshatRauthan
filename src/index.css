@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Epilogue:ital,wght@0,800;0,900;1,800;1,900&family=Space+Grotesk:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Epilogue", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+
+  --color-primary: #b7102a;
+  --color-primary-container: #db313f;
+  --color-on-primary: #ffffff;
+  --color-secondary: #485f84;
+  --color-secondary-container: #bbd3fd;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #755700;
+  --color-tertiary-fixed: #ffdf9b;
+  --color-on-tertiary-fixed: #251a00;
+  --color-on-background: #161d16;
+  --color-surface: #f3fcf0;
+  --color-on-surface-variant: #5b403f;
+  --color-inverse-surface: #2a322b;
+  --color-outline: #8f6f6e;
+
+  --shadow-hard: 8px 8px 0px 0px #b7102a;
+  --shadow-hard-navy: 8px 8px 0px 0px #485f84;
+  --font-comic: "Hey Comic", cursive;
+}
+
+@font-face {
+  font-family: "Hey Comic";
+  src: url("/Hey Comic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@utility halftone {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 15%, transparent 16%);
+  background-size: 8px 8px;
+}
+
+@utility ink-border {
+  border: 4px solid #161d16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

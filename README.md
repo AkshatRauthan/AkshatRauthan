@@ -1,34 +1,73 @@
-# 📌 Akshat Rauthan - GitHub Profile
-**🌟 Dare to Dream | Build to Inspire**  
-  
-Welcome to my GitHub profile! 👋 I'm Akshat Rauthan, a passionate software developer and lifelong learner focused on building scalable web applications, exploring emerging technologies, and contributing to open-source projects. 
+# React + TypeScript + Vite
 
-*“Code is just like humor, it's bad if you have to explain it”*
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🚀 About Me  
-- 🎓 **Educational Qualifications:** Pursuing **B.Tech in CSE** from **COER University**.
-- 🔭 **Software Development:** Actively working on software projects.  
-- 💻 **Competitive Programmer:** I enjoy solving algorithmic problems using **C++**.
-- 💬 Ask me about web development, APIs, full-stack project architecture, or competitive programming tips.  
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
----
+## React Compiler
 
-## 🔥 What I’m Learning  
-- 🚀 **Advanced MERN Stack Development**  
-- ⚙️ **REST APIs & Microservices**  
-- ☁️ **Cloud Deployment & DevOps Tools**  
-- 🤖 **Deep Learning With Python** 
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
----
+## Expanding the ESLint configuration
 
-## 💬 Let’s Connect  
-- **LinkedIn** : [https://www.linkedin.com/in/akshat-rauthan-abba91214/](https://www.linkedin.com/in/akshat-rauthan-abba91214/)
-- **Leetcode** : [https://leetcode.com/Akshat_Rauthan/](https://leetcode.com/Akshat_Rauthan/)
-- **GitHub** : [https://github.com/AkshatRauthan/](https://github.com/AkshatRauthan/)
-- **Email Me** : [akshatrauthan9433@gmail.com](mailto:akshatrauthan9433@gmail.com)
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
----
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
- 
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
