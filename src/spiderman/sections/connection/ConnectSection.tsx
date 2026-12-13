@@ -39,15 +39,15 @@ function WebStrandsBg() {
 }
 
 // ─── Speech Bubble near Spidey ───────────────────────────────────────────────
-function SpeechBubble({ isMobile }: { isMobile: boolean }) {
+function SpeechBubble({ isMobile, isTablet }: { isMobile: boolean; isTablet: boolean }) {
   if (isMobile) return null;
   return (
     <div
       aria-hidden="true"
       style={{
         position: 'absolute',
-        top: '28px',
-        right: '230px',
+        top: isTablet ? '22px' : '28px',
+        right: isTablet ? '185px' : '230px',
         background: '#fff',
         border: '3px solid #111',
         borderRadius: '12px',
@@ -249,14 +249,132 @@ function ResumeCard({ resumeMeta, url }: ResumeCardProps) {
   );
 }
 
+// ─── Camera Spider-Man (Krit's CLICK! + Lens & Screen Flash + Shutter Audio) ─
+function CameraSpiderman() {
+  const [flashKey, setFlashKey] = useState(0);
+
+  const triggerShutter = () => {
+    setFlashKey((k) => k + 1);
+    const audio = new Audio('/camera_shutter.wav');
+    audio.volume = 0.55;
+    audio.play().catch((err) => console.warn('Camera audio play blocked:', err));
+  };
+
+  return (
+    <>
+      <style>{`
+        .sp-camera-new {
+          width: 100%;
+          display: block;
+          filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5));
+          transition: transform 0.3s cubic-bezier(0.25,1,0.5,1), filter 0.3s ease;
+        }
+        .sp-camera-wrap-new {
+          position: absolute;
+          bottom: 52px;
+          right: 0;
+          z-index: 25;
+          width: clamp(165px, 16vw, 240px);
+          cursor: pointer;
+          user-select: none;
+        }
+        .sp-camera-wrap-new:hover .sp-camera-new {
+          transform: scale(1.05);
+          filter: drop-shadow(0 18px 36px rgba(0,0,0,0.6)) brightness(1.05);
+        }
+        .sp-click-txt {
+          position: absolute;
+          top: 16%;
+          left: -58px;
+          font-family: 'Bangers', cursive;
+          font-size: 34px;
+          color: #FFE600;
+          letter-spacing: 2px;
+          text-shadow: 3px 3px 0 #111, -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0 #111;
+          transform: rotate(12deg);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.15s ease;
+          white-space: nowrap;
+          user-select: none;
+        }
+        .sp-camera-wrap-new:hover .sp-click-txt {
+          opacity: 1;
+        }
+        .sp-cam-flash-new {
+          position: absolute;
+          top: 48%;
+          left: 35%;
+          width: 60px;
+          height: 60px;
+          background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 25%, rgba(255,255,255,0) 70%);
+          border-radius: 50%;
+          pointer-events: none;
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0;
+          z-index: 20;
+        }
+        .sp-cam-flash-new.is-flashing {
+          animation: spFlash 0.4s ease-out forwards;
+        }
+        .sp-screen-flash-new {
+          position: absolute;
+          inset: 0;
+          background: #fff;
+          opacity: 0;
+          pointer-events: none;
+          z-index: 45;
+        }
+        .sp-screen-flash-new.is-flashing {
+          animation: spScreenFlash 0.45s ease-out forwards;
+        }
+        @keyframes spFlash {
+          0%   { transform: translate(-50%,-50%) scale(0); opacity: 0; }
+          15%  { transform: translate(-50%,-50%) scale(3.5); opacity: 1; }
+          40%  { transform: translate(-50%,-50%) scale(4); opacity: 1; }
+          100% { transform: translate(-50%,-50%) scale(4.5); opacity: 0; }
+        }
+        @keyframes spScreenFlash {
+          0%   { opacity: 0; }
+          10%  { opacity: 0.35; }
+          100% { opacity: 0; }
+        }
+      `}</style>
+
+      <div
+        className="hidden lg:block sp-camera-wrap-new"
+        onMouseEnter={triggerShutter}
+        onClick={triggerShutter}
+        title="Click! Say cheese"
+      >
+        <span className="sp-click-txt" aria-hidden="true">CLICK!</span>
+        <img
+          className="sp-camera-new"
+          src="/stickers/sticker_08.webp"
+          alt="Spider-Man with camera"
+          loading="lazy"
+          draggable={false}
+        />
+        {flashKey > 0 && (
+          <div key={`cam-${flashKey}`} className="sp-cam-flash-new is-flashing" aria-hidden="true" />
+        )}
+      </div>
+
+      {flashKey > 0 && (
+        <div key={`scr-${flashKey}`} className="hidden lg:block sp-screen-flash-new is-flashing" aria-hidden="true" />
+      )}
+    </>
+  );
+}
+
 // ─── Red footer strip ─────────────────────────────────────────────────────────
 function ComicFooterStrip() {
   return (
     <div
+      className="px-5 sm:px-8 !pr-24 py-3"
       style={{
         background: '#e23636',
         borderTop: '3px solid #111',
-        padding: '12px 48px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -298,14 +416,20 @@ function ComicFooterStrip() {
 // ─── Main ConnectSection ──────────────────────────────────────────────────────
 export function ConnectSection() {
   const [isMobile, setIsMobile] = useState(
-    typeof window !== 'undefined' ? window.innerWidth < 700 : false
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  const [isTabletOrSmaller, setIsTabletOrSmaller] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 1100 : false
   );
 
   const [resumeMeta, setResumeMeta] = useState({ version: '3.0', updated: '2026-12-11', size: '304 KB' });
   const resumeUrl = (import.meta.env.VITE_RESUME_URL as string) || 'https://akshatrauthan.github.io/Dev-Akshat-Resumes/AkshatRauthan.pdf';
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 700);
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+      setIsTabletOrSmaller(window.innerWidth < 1100);
+    };
     window.addEventListener('resize', handleResize);
 
     // Fetch dynamic resume metadata
@@ -345,7 +469,7 @@ export function ConnectSection() {
       <div className="sp-section-bg-text">Issue #06</div>
 
       {/* Speech bubble */}
-      <SpeechBubble isMobile={isMobile} />
+      <SpeechBubble isMobile={isMobile} isTablet={isTabletOrSmaller && !isMobile} />
 
       {/* Main content area */}
       <div
@@ -354,15 +478,16 @@ export function ConnectSection() {
           zIndex: 10,
           flex: 1,
           display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'flex-start' : 'center',
-          justifyContent: isMobile ? 'flex-start' : 'space-between',
-          padding: isMobile ? '40px 24px 32px' : '40px 48px 40px',
+          flexDirection: isTabletOrSmaller ? 'column' : 'row',
+          alignItems: isTabletOrSmaller ? 'flex-start' : 'center',
+          justifyContent: isTabletOrSmaller ? 'flex-start' : 'space-between',
+          padding: isMobile ? '84px 20px 32px' : isTabletOrSmaller ? '80px 32px 40px' : '40px 48px 40px',
           gap: '32px',
         }}
       >
         {/* Left column — title + links */}
-        <div style={{ flex: isMobile ? '1 1 auto' : '1 1 0%', minWidth: 0, maxWidth: isMobile ? 'none' : '380px' }}>
+        <div style={{ flex: isTabletOrSmaller ? '1 1 auto' : '1 1 0%', minWidth: 0, width: isTabletOrSmaller ? '100%' : 'auto', maxWidth: isTabletOrSmaller ? 'none' : '380px' }}>
+          <div style={{ maxWidth: isMobile ? '62%' : isTabletOrSmaller ? '420px' : 'none' }}>
           {/* Issue badge */}
           <div
             style={{
@@ -391,6 +516,7 @@ export function ConnectSection() {
             </a>{' '}
             or swing by my socials.
           </p>
+          </div>
 
           {/* Comic-panel cards (GitHub, LinkedIn, and dynamic Resume Card) */}
           <div
@@ -422,18 +548,21 @@ export function ConnectSection() {
         </div>
 
         {/* Middle column — contact form (centered) */}
-        <div style={{ flex: isMobile ? '1 1 auto' : '1 1 0%', display: 'flex', justifyContent: 'center', width: '100%' }}>
+        <div style={{ flex: isTabletOrSmaller ? '1 1 auto' : '1 1 0%', display: 'flex', justifyContent: 'center', width: '100%' }}>
           <ContactFormPanel isMobile={isMobile} />
         </div>
 
-        {/* Right column — empty spacer for Spider-Man on desktop */}
-        {!isMobile && (
+        {/* Right column — empty spacer for Spider-Man on wide desktop */}
+        {!isTabletOrSmaller && (
           <div style={{ flex: '1 1 0%', minWidth: '240px' }} />
         )}
       </div>
 
-      {/* Hanging Spidey — refactored to use verlet physics custom hooks */}
+      {/* Hanging Spidey — visible across mobile, tablet, and desktop */}
       <HangingSpiderman />
+
+      {/* Camera Spidey peeking from lower-right on desktop */}
+      <CameraSpiderman />
 
       {/* Red comic footer strip */}
       <ComicFooterStrip />

@@ -14,9 +14,9 @@ interface WebHangingSkill {
 const HANGING_SKILLS: WebHangingSkill[] = [
   {
     label: 'Backend Development',
-    anchorX: 112,
-    anchorY: 72,
-    threadLen: 46,
+    anchorX: 106,
+    anchorY: 42,
+    threadLen: 28,
     color: '#E23636',
     rotate: -4,
     duration: 4.0,
@@ -24,9 +24,9 @@ const HANGING_SKILLS: WebHangingSkill[] = [
   },
   {
     label: 'Systems Programming',
-    anchorX: 372,
-    anchorY: 64,
-    threadLen: 54,
+    anchorX: 378,
+    anchorY: 88,
+    threadLen: 48,
     color: '#4ADE80',
     rotate: 4,
     duration: 4.5,
@@ -34,9 +34,9 @@ const HANGING_SKILLS: WebHangingSkill[] = [
   },
   {
     label: 'Full Stack Development',
-    anchorX: 114,
-    anchorY: 248,
-    threadLen: 52,
+    anchorX: 100,
+    anchorY: 185,
+    threadLen: 44,
     color: '#00B7FF',
     rotate: -3,
     duration: 3.8,
@@ -44,9 +44,9 @@ const HANGING_SKILLS: WebHangingSkill[] = [
   },
   {
     label: 'AI / ML',
-    anchorX: 374,
-    anchorY: 238,
-    threadLen: 48,
+    anchorX: 382,
+    anchorY: 185,
+    threadLen: 40,
     color: '#FFE600',
     rotate: 5,
     duration: 4.2,
@@ -54,9 +54,9 @@ const HANGING_SKILLS: WebHangingSkill[] = [
   },
   {
     label: 'Mobile Development',
-    anchorX: 242,
-    anchorY: 282,
-    threadLen: 44,
+    anchorX: 240,
+    anchorY: 280,
+    threadLen: 40,
     color: '#A855F7',
     rotate: -2,
     duration: 3.6,
@@ -135,7 +135,7 @@ function ComicSpider({ accent, scale = 1, upsideDown = false }: { accent: string
 
 export function SpiderRadar() {
   return (
-    <div className="relative w-full max-w-[560px] select-none pointer-events-auto">
+    <div className="relative w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[560px] mx-auto px-2 sm:px-0 select-none pointer-events-auto">
       <svg
         viewBox="0 0 480 390"
         className="w-full h-auto overflow-visible"
@@ -249,6 +249,7 @@ export function SpiderRadar() {
             viewport={{ once: true }}
             transition={{ delay: i * 0.08, type: 'spring', stiffness: 220, damping: 16 }}
             whileHover={{ scale: 1.12, rotate: 0, zIndex: 20 }}
+            className="text-[9.5px] sm:text-[11.5px] lg:text-[12.5px] px-2 sm:px-2.5 lg:px-3 py-0.5 sm:py-1 lg:py-1.5"
             style={{
               position: 'absolute',
               left: `${leftPct}%`,
@@ -259,9 +260,7 @@ export function SpiderRadar() {
               color: '#111',
               border: '2.5px solid #111',
               borderRadius: '4px',
-              padding: '5px 12px',
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '12.5px',
               fontWeight: 800,
               boxShadow: `4px 4px 0 ${item.color}`,
               whiteSpace: 'nowrap',

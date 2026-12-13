@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { ComicBookCover } from './ComicBookCover';
 import type { ComicProject } from './types';
 
@@ -47,7 +48,7 @@ export function ProjectCarouselOverlay({
     return () => window.removeEventListener('keydown', handleKey);
   });
 
-  return (
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -150,6 +151,7 @@ export function ProjectCarouselOverlay({
           {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </span>
       </div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }

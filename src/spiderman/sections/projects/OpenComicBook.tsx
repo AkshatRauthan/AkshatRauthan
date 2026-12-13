@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Code2, ExternalLink, X } from 'lucide-react';
 import type { ComicProject } from './types';
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 interface OpenComicBookProps {
   project: ComicProject;
@@ -18,7 +19,7 @@ export function OpenComicBook({ project, onBack, onClose }: OpenComicBookProps) 
     audio.play().catch((err) => console.warn('Page flip audio play blocked:', err));
   }, []);
 
-  return (
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -254,6 +255,7 @@ export function OpenComicBook({ project, onBack, onClose }: OpenComicBookProps) 
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }

@@ -81,7 +81,7 @@ export function RevealCanvas({
       onTouchMove={handleTouchMove}
       onTouchStart={handleTouchMove}
       className={fillParent ? "absolute inset-0 w-full h-full overflow-hidden" : "w-full h-full relative cursor-crosshair overflow-hidden"}
-      style={fillParent ? undefined : { aspectRatio: aspectRatio }}
+      style={fillParent ? { touchAction: 'none' } : { aspectRatio: aspectRatio, touchAction: 'none' }}
     >
       {loading && !fillParent && (
         <div className="absolute inset-0 flex items-center justify-center bg-transparent z-10">

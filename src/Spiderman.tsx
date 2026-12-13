@@ -162,21 +162,50 @@ export default function SpidermanPage() {
           color: #FFE600;
           border-bottom: 2px solid #E23636;
         }
-        @media (max-width: 700px) {
+        @media (max-width: 768px) {
           .sp-header {
             flex-direction: column;
             align-items: flex-start;
-            padding: 10px 16px;
-            gap: 8px;
+            padding: 8px 14px 6px;
+            gap: 4px;
+            min-height: 50px;
+          }
+          .sp-logo-container {
+            font-size: 22px;
+            padding: 0 4px;
           }
           .sp-nav {
             width: 100%;
             justify-content: space-between;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
             gap: 10px;
+            padding-bottom: 2px;
+          }
+          .sp-nav::-webkit-scrollbar {
+            display: none;
           }
           .sp-nav-link {
-            font-size: 14px;
-            letter-spacing: 1px;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+          }
+          .sp-section-title {
+            font-size: clamp(44px, 12vw, 72px) !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .sp-header {
+            padding: 8px 10px 6px;
+          }
+          .sp-nav {
+            gap: 8px;
+          }
+          .sp-nav-link {
+            font-size: 11px;
+            letter-spacing: 0.4px;
           }
         }
         .sp-logo-container {
@@ -411,7 +440,8 @@ export default function SpidermanPage() {
           display: flex;
           flex-direction: column;
           justify-content: center;
-          padding: 0 10%;
+          padding-left: 10%;
+          padding-right: 10%;
           z-index: 10;
         }
         .sp-section-title {
@@ -454,6 +484,24 @@ export default function SpidermanPage() {
           transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
           filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
           animation: sp-float 6s ease-in-out infinite;
+        }
+        @media (max-width: 1023px) {
+          #sec-about.sp-sticky {
+            position: relative;
+            top: auto;
+          }
+          .sp-about-spider-container {
+            position: relative;
+            bottom: auto;
+            right: auto;
+            width: min(360px, 85vw);
+            margin: 16px auto -16px;
+            align-self: center;
+          }
+          #sec-about .sp-section-content {
+            padding-left: 6%;
+            padding-right: 6%;
+          }
         }
         @keyframes sp-float {
           0%, 100% { transform: translateY(0); }
@@ -614,7 +662,11 @@ export default function SpidermanPage() {
                   type="button"
                   className={`sp-nav-link ${activeSection === item.targetId ? 'is-active' : ''}`}
                   onClick={() => {
-                    document.getElementById(item.targetId)?.scrollIntoView({ behavior: 'smooth' });
+                    const el = document.getElementById(item.targetId);
+                    if (!el) return;
+                    const navOffset = item.targetId === 'sec-about' ? 0 : 76;
+                    const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - navOffset);
+                    window.scrollTo({ top, behavior: 'smooth' });
                   }}
                 >
                   {item.label}

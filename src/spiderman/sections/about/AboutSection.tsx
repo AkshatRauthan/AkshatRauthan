@@ -23,8 +23,8 @@ export function AboutSection({ isAboutUnmasked, setIsAboutUnmasked }: AboutSecti
     <>
       <section
         id="sec-about"
-        className="sp-section sp-sticky"
-        style={{ background: '#E23636', color: '#fff', zIndex: 20, height: '100vh', minHeight: '100vh' }}
+        className="sp-section sp-sticky !h-auto"
+        style={{ background: '#E23636', color: '#fff', zIndex: 20, minHeight: '100vh' }}
       >
         <style>{`
           .sp-mobile-only {
@@ -46,14 +46,11 @@ export function AboutSection({ isAboutUnmasked, setIsAboutUnmasked }: AboutSecti
             }
             #sec-about .sp-section-content {
               justify-content: flex-start !important;
-              padding: 88px 20px 20px 20px !important;
+              padding: 28px 20px 16px 20px !important;
             }
             .sp-unmask-mobile-btn {
-              top: 108px !important;
+              top: 96px !important;
               right: 16px !important;
-            }
-            .sp-about-spider-container {
-              pointer-events: none !important;
             }
           }
         `}</style>
@@ -76,7 +73,11 @@ export function AboutSection({ isAboutUnmasked, setIsAboutUnmasked }: AboutSecti
                 type="button"
                 className={`sp-nav-link ${item.targetId === 'sec-about' ? 'is-active' : ''}`}
                 onClick={() => {
-                  document.getElementById(item.targetId)?.scrollIntoView({ behavior: 'smooth' });
+                  const el = document.getElementById(item.targetId);
+                  if (!el) return;
+                  const navOffset = item.targetId === 'sec-about' ? 0 : 76;
+                  const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - navOffset);
+                  window.scrollTo({ top, behavior: 'smooth' });
                 }}
               >
                 {item.label}

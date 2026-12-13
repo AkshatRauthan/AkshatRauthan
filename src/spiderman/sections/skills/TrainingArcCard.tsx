@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Target, CheckCircle2, Compass, X } from 'lucide-react';
 
@@ -22,6 +23,43 @@ interface TrainingArcCardProps {
 export function TrainingArcCard({ arc, idx }: TrainingArcCardProps) {
   const [hov, setHov] = useState(false);
   const [open, setOpen] = useState(false);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    const lenis = (window as Window & { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+
+    const handleWheel = (e: WheelEvent) => {
+      const card = cardRef.current;
+      if (card && card.contains(e.target as Node) && card.scrollHeight > card.clientHeight) {
+        const atTop = card.scrollTop <= 0 && e.deltaY < 0;
+        const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1 && e.deltaY > 0;
+        if (!atTop && !atBottom) return;
+      }
+      e.preventDefault();
+    };
+
+    const backdrop = backdropRef.current;
+    backdrop?.addEventListener('wheel', handleWheel, { passive: false });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      lenis?.start();
+      backdrop?.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
 
   return (
     <>
@@ -140,14 +178,19 @@ export function TrainingArcCard({ arc, idx }: TrainingArcCardProps) {
         </div>
       </motion.button>
 
-      {/* Floating Comic Detail Card */}
-      <AnimatePresence>
-        {open && (
+      {/* Floating Comic Detail Card (portaled to body to escape sticky transform containing block) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
           <motion.div
+            ref={backdropRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            data-lenis-prevent
             onClick={() => setOpen(false)}
+            onWheel={(e) => e.stopPropagation()}
             style={{
               position: 'fixed',
               inset: 0,
@@ -158,19 +201,26 @@ export function TrainingArcCard({ arc, idx }: TrainingArcCardProps) {
               alignItems: 'center',
               justifyContent: 'center',
               padding: '20px',
+              overscrollBehavior: 'contain',
             }}
           >
             <motion.div
+              ref={cardRef}
               initial={{ opacity: 0, scale: 0.92, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 18 }}
               transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+              data-lenis-prevent
               onClick={(e) => e.stopPropagation()}
+              onWheel={(e) => e.stopPropagation()}
               style={{
                 width: '100%',
                 maxWidth: '620px',
                 maxHeight: '88vh',
                 overflowY: 'auto',
+                overscrollBehavior: 'contain',
+                WebkitOverflowScrolling: 'touch',
+                touchAction: 'pan-y',
                 background: '#fff',
                 border: '4px solid #111',
                 borderRadius: '6px',
@@ -321,7 +371,9 @@ export function TrainingArcCard({ arc, idx }: TrainingArcCardProps) {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }

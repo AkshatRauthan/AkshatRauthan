@@ -10,8 +10,8 @@ interface ComicBookCoverProps {
 }
 
 const SIZE_MAP = {
-  sm: { width: 'clamp(88px, 10vw, 128px)', height: 'clamp(132px, 15vw, 192px)' },
-  md: { width: 'clamp(136px, 12.5vw, 180px)', height: 'clamp(204px, 18.75vw, 270px)' },
+  sm: { width: 'clamp(132px, 34vw, 156px)', height: 'clamp(212px, 54vw, 246px)' },
+  md: { width: 'clamp(144px, 13vw, 182px)', height: 'clamp(226px, 20vw, 276px)' },
   lg: { width: 'var(--book-lg-width, 220px)', height: 'var(--book-lg-height, 330px)' },
 };
 
@@ -75,7 +75,7 @@ export function ComicBookCover({
         />
 
         {/* Cover art area */}
-        <div className="relative h-[52%] overflow-hidden border-b-[3px] border-[#161d16]">
+        <div className="relative h-[46%] overflow-hidden border-b-[3px] border-[#161d16]">
           <img
             src={project.coverImage}
             alt={project.title}
@@ -107,42 +107,39 @@ export function ComicBookCover({
         </div>
 
         {/* Title block */}
-        <div className="p-2.5 flex flex-col justify-between h-[48%]">
-          <div>
+        <div className="p-2 sm:p-2.5 flex flex-col justify-between h-[54%]">
+          <div className="min-h-0">
             <h3
-              className="font-['Bebas_Neue'] leading-none uppercase tracking-wide"
+              className="font-['Bebas_Neue'] leading-[1.02] uppercase tracking-wide line-clamp-2"
               style={{
-                fontSize: size === 'sm' ? 14 : size === 'md' ? 21 : 'var(--book-lg-title-size, 23px)',
+                fontSize: size === 'sm' ? 15 : size === 'md' ? 'clamp(16px, 1.55vw, 21px)' : 'var(--book-lg-title-size, 23px)',
                 color: textDark ? '#161d16' : '#fff',
                 textShadow: textDark ? 'none' : '2px 2px 0 rgba(0,0,0,0.35)',
               }}
             >
               {project.title}
             </h3>
-            {size !== 'sm' && (
-              <p
-                className="mt-1.5 line-clamp-2 font-['DM_Sans'] font-medium leading-snug"
-                style={{
-                  fontSize: size === 'md' ? 11.5 : 'var(--book-lg-tagline-size, 12px)',
-                  color: textDark ? '#161d16' : 'rgba(255,255,255,0.95)',
-                }}
-              >
-                {project.tagline}
-              </p>
-            )}
+            <p
+              className="mt-1 line-clamp-2 font-['DM_Sans'] font-medium leading-snug"
+              style={{
+                fontSize: size === 'sm' ? 10 : size === 'md' ? 'clamp(10.5px, 0.9vw, 11.5px)' : 'var(--book-lg-tagline-size, 12px)',
+                color: textDark ? '#161d16' : 'rgba(255,255,255,0.95)',
+              }}
+            >
+              {project.tagline}
+            </p>
           </div>
-          <div className="flex items-center justify-between gap-1 mt-1">
+          <div className="flex items-center justify-between gap-1 mt-1 flex-shrink-0">
             <span
               className="font-mono font-bold uppercase tracking-wider truncate"
               style={{
-                fontSize: size === 'sm' ? 7 : 9.5,
+                fontSize: size === 'sm' ? 8.5 : 9.5,
                 color: textDark ? 'rgba(22,29,22,0.88)' : 'rgba(255,255,255,0.9)',
               }}
             >
               {project.technologies.slice(0, 2).join(' · ')}
             </span>
-            {size !== 'sm' && (
-              <div className="flex items-center gap-1.5 flex-shrink-0">
+            <div className="flex items-center gap-1 flex-shrink-0">
                 {project.links.live && project.links.live !== '#' && (
                   <span
                     className="font-['Bebas_Neue'] tracking-wider border px-1.5"
@@ -174,7 +171,6 @@ export function ComicBookCover({
                   </span>
                 )}
               </div>
-            )}
           </div>
         </div>
       </div>

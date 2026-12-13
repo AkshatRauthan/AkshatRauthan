@@ -169,22 +169,28 @@ function StringRow({
 export function ScatteredBooksTable({ projects, onBookClick }: ScatteredBooksTableProps) {
   const indexed = projects.map((project, originalIndex) => ({ project, originalIndex }));
 
-  // Desktop: max 4 cards on a single string
+  // Desktop (lg+): max 4 cards on a single string
   const desktopRows: Array<Array<{ project: ComicProject; originalIndex: number }>> = [];
   for (let i = 0; i < indexed.length; i += 4) {
     desktopRows.push(indexed.slice(i, i + 4));
   }
 
-  // Mobile: max 3 cards per string for narrow screens
-  const mobileRows: Array<Array<{ project: ComicProject; originalIndex: number }>> = [];
+  // Tablet (sm..lg): max 3 cards per string
+  const compactRows: Array<Array<{ project: ComicProject; originalIndex: number }>> = [];
   for (let i = 0; i < indexed.length; i += 3) {
-    mobileRows.push(indexed.slice(i, i + 3));
+    compactRows.push(indexed.slice(i, i + 3));
+  }
+
+  // Mobile (< sm): max 2 cards per string so cards stay wide and legible
+  const mobileRows: Array<Array<{ project: ComicProject; originalIndex: number }>> = [];
+  for (let i = 0; i < indexed.length; i += 2) {
+    mobileRows.push(indexed.slice(i, i + 2));
   }
 
   return (
-    <div className="relative z-[8] w-full md:w-[62%] flex flex-col justify-center px-3 md:pl-2 md:pr-[4%] pb-12 pt-2 md:py-10">
-      {/* Desktop: max 4 per string with responsive md cards */}
-      <div className="hidden md:flex flex-col justify-center gap-7 w-full">
+    <div className="relative z-[8] w-full lg:w-[62%] flex flex-col justify-center px-3 sm:px-6 lg:pl-2 lg:pr-[4%] pb-12 pt-2 lg:py-10">
+      {/* Desktop (lg+): max 4 per string with responsive md cards */}
+      <div className="hidden lg:flex flex-col justify-center gap-7 w-full">
         {desktopRows.map((row, rowIndex) => (
           <StringRow
             key={rowIndex}
@@ -196,15 +202,28 @@ export function ScatteredBooksTable({ projects, onBookClick }: ScatteredBooksTab
         ))}
       </div>
 
-      {/* Mobile: rows of 3 with compact sm-sized cards */}
-      <div className="md:hidden flex flex-col gap-5 w-full">
+      {/* Tablet (sm..lg): max 3 per string with md cards */}
+      <div className="hidden sm:flex lg:hidden flex-col justify-center gap-6 w-full">
+        {compactRows.map((row, rowIndex) => (
+          <StringRow
+            key={rowIndex}
+            items={row}
+            onBookClick={onBookClick}
+            bookSize="md"
+            sagHeight={34}
+          />
+        ))}
+      </div>
+
+      {/* Mobile (< sm): max 2 per string with comfortable sm-sized cards */}
+      <div className="sm:hidden flex flex-col gap-5 w-full">
         {mobileRows.map((row, rowIndex) => (
           <StringRow
             key={rowIndex}
             items={row}
             onBookClick={onBookClick}
             bookSize="sm"
-            sagHeight={30}
+            sagHeight={28}
           />
         ))}
       </div>

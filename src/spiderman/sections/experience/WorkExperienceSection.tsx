@@ -111,7 +111,7 @@ export function WorkExperienceSection() {
         Issue #03
       </div>
 
-      <div className="sp-section-content" style={{ display: 'block', padding: '80px 10%', position: 'relative', zIndex: 2 }}>
+      <div className="sp-section-content px-5 sm:px-8 md:px-[10%]" style={{ display: 'block', position: 'relative', zIndex: 2, paddingTop: '96px', paddingBottom: '64px' }}>
         {/* Section Header */}
         <div className="mb-10">
           <span
@@ -249,22 +249,14 @@ export function WorkExperienceSection() {
 
           {/* Impact Metrics Strip */}
           <div
-            className="grid grid-cols-2 lg:grid-cols-4"
-            style={{ borderBottom: '3px solid #111', background: '#f6f6f6' }}
+            className="grid grid-cols-2 lg:grid-cols-4 border-b-[3px] border-[#111] bg-[#f6f6f6]"
           >
-            {TRADYLYTICS_METRICS.map((m, idx) => {
+            {TRADYLYTICS_METRICS.map((m) => {
               const Icon = m.icon;
               return (
                 <div
                   key={m.label}
-                  style={{
-                    padding: '16px 20px',
-                    borderRight: idx < TRADYLYTICS_METRICS.length - 1 ? '2px solid rgba(0,0,0,0.12)' : 'none',
-                    borderBottom: '1px solid rgba(0,0,0,0.06)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                  }}
+                  className="p-3.5 sm:p-4 md:p-5 border-b lg:border-b-0 odd:border-r lg:border-r lg:last:border-r-0 border-black/15 flex items-center gap-3"
                 >
                   <div
                     style={{
@@ -312,7 +304,7 @@ export function WorkExperienceSection() {
           </div>
 
           {/* Key Contributions & Tech Stack */}
-          <div style={{ padding: '24px 28px' }}>
+          <div className="p-4 sm:p-6 md:p-7">
             {/* Brief company overview */}
             <div
               style={{

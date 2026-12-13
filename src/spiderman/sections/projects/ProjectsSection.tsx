@@ -147,7 +147,7 @@ export function ProjectsSection({ activeTab, onTabChange }: ProjectsSectionProps
     <div className="relative flex-1 min-h-0 w-full flex flex-col">
       {/* Full-section table surface with uniform 5px margin on all sides */}
       <div
-        className="relative m-[5px] flex-1 flex flex-col md:flex-row rounded-[5px] overflow-hidden"
+        className="relative m-[5px] flex-1 flex flex-col lg:flex-row rounded-[5px] overflow-hidden"
         style={{
           background: `
               radial-gradient(ellipse at 50% 40%, rgba(60,40,25,0.55) 0%, transparent 65%),
@@ -214,7 +214,7 @@ export function ProjectsSection({ activeTab, onTabChange }: ProjectsSectionProps
         />
 
         {/* Left column — vertically centered header & category tabs */}
-        <div className="relative z-20 w-full md:w-[38%] flex flex-col justify-center px-[7%] md:pl-[6%] md:pr-4 pt-10 pb-6 md:py-12 flex-shrink-0">
+        <div className="relative z-20 w-full lg:w-[38%] flex flex-col justify-center px-5 sm:px-8 lg:pl-[6%] lg:pr-4 pt-20 pb-6 lg:py-12 flex-shrink-0">
           <span
             className="inline-block font-['Bebas_Neue'] text-[11px] md:text-xs tracking-[0.45em] text-[#00B7FF] mb-3"
             style={{ textShadow: '0 0 20px rgba(0,183,255,0.5)' }}
@@ -245,10 +245,12 @@ export function ProjectsSection({ activeTab, onTabChange }: ProjectsSectionProps
           </p>
 
           <div
-            className="inline-flex flex-wrap gap-1 p-1 rounded-lg self-start pointer-events-auto"
+            className="inline-flex flex-nowrap items-center gap-1 p-1 rounded-lg self-start pointer-events-auto max-w-full overflow-x-auto"
             style={{
               background: 'rgba(0,0,0,0.78)',
-              border: '1px solid rgba(255,255,255,0.18)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              backdropFilter: 'blur(8px)',
+              boxShadow: '0 6px 20px rgba(0,0,0,0.45)',
             }}
           >
             {(['fullstack', 'aiml', 'linux', 'mobile'] as ProjectCategory[]).map((cat) => {
@@ -258,10 +260,10 @@ export function ProjectsSection({ activeTab, onTabChange }: ProjectsSectionProps
                 <button
                   key={cat}
                   onClick={() => handleTabSwitch(cat)}
-                  className="px-4 py-2 rounded-md font-['Bebas_Neue'] text-[13px] tracking-widest transition-all duration-200 cursor-pointer"
+                  className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md font-['Bebas_Neue'] text-[12px] sm:text-[13px] tracking-[0.08em] whitespace-nowrap transition-all duration-200 cursor-pointer hover:bg-white/10"
                   style={{
-                    background: isActive ? meta.activeBg : 'transparent',
-                    color: isActive ? meta.activeColor : 'rgba(255,255,255,0.75)',
+                    background: isActive ? meta.activeBg : undefined,
+                    color: isActive ? meta.activeColor : 'rgba(255,255,255,0.78)',
                     boxShadow: isActive ? meta.shadow : 'none',
                   }}
                 >

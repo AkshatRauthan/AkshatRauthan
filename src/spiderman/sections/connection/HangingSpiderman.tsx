@@ -5,19 +5,21 @@ import type { Particle } from '../../utils/physics';
 
 export function HangingSpiderman() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 700);
+  const [isCompact, setIsCompact] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 1100 : false
+  );
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 700);
+    const handleResize = () => setIsCompact(window.innerWidth < 1100);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const width = isMobile ? 240 : 360;
-  const height = isMobile ? 500 : 650;
-  const spideyWidth = isMobile ? 140 : 220;
-  const spideyHeight = isMobile ? 180 : 280;
-  const spideyWebOffset = isMobile ? 25 : 40;
+  const width = isCompact ? 190 : 360;
+  const height = isCompact ? 340 : 650;
+  const spideyWidth = isCompact ? 120 : 220;
+  const spideyHeight = isCompact ? 155 : 280;
+  const spideyWebOffset = isCompact ? 22 : 40;
   const numParticles = 22;
 
   const isInView = useInView(containerRef, { once: false, amount: 0.1 });
@@ -34,7 +36,7 @@ export function HangingSpiderman() {
     }
 
     let charIdx = 0;
-    const step = isMobile ? 4 : 6;
+    const step = isCompact ? 4 : 6;
     let distanceBuffer = 0;
 
     // Place character segments along web path
@@ -76,7 +78,7 @@ export function HangingSpiderman() {
       const angleDeg = -angleRad * (180 / Math.PI);
       spidey.style.transform = `translate3d(${p.x - spideyWidth / 2}px, ${p.y - spideyWebOffset}px, 0) rotate(${angleDeg}deg)`;
     }
-  }, [isMobile, spideyWidth, spideyWebOffset]);
+  }, [isCompact, spideyWidth, spideyWebOffset]);
 
   const {
     isDragging,
@@ -94,7 +96,7 @@ export function HangingSpiderman() {
     height,
     spideyHeight,
     spideyWebOffset,
-    isMobile,
+    isMobile: isCompact,
     isInView,
     onTick: handleTick,
   });
@@ -134,7 +136,7 @@ export function HangingSpiderman() {
       onTouchMove={handleTouchMove}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="absolute top-0 right-5 md:right-20 pointer-events-none"
+      className="absolute top-0 right-1 sm:right-6 xl:right-20 pointer-events-none"
       style={{ width: `${width}px`, height: `${height}px`, zIndex: 100, overflow: 'visible' }}
     >
       <div className="absolute inset-0 pointer-events-auto" />
@@ -143,7 +145,7 @@ export function HangingSpiderman() {
           key={i}
           className="spidey-web-char absolute font-mono select-none pointer-events-none"
           style={{
-            fontSize: isMobile ? '13px' : '17px',
+            fontSize: isCompact ? '13px' : '17px',
             fontWeight: '900',
             color: '#fff',
             textShadow: '0px 2px 4px rgba(0,0,0,0.8), 0px 0px 3px rgba(255,255,255,0.8)',

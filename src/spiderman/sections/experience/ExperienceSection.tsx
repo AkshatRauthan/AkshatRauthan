@@ -74,7 +74,7 @@ export function ExperienceSection() {
       />
 
       <div className="sp-section-bg-text" style={{ color: 'rgba(255,255,255,0.04)' }}>Issue #02</div>
-      <div className="sp-section-content" style={{ display: 'block', padding: '80px 10%', position: 'relative', zIndex: 2 }}>
+      <div className="sp-section-content px-5 sm:px-8 md:px-[10%]" style={{ display: 'block', position: 'relative', zIndex: 2, paddingTop: '96px', paddingBottom: '64px' }}>
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 mb-12">
           {/* Left Side: Title and Journey Text */}
           <div className="flex-1 lg:max-w-[65%]">
@@ -131,7 +131,7 @@ export function ExperienceSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {COMIC_EXPERIENCES.map((exp, idx) => (
             <OriginStoryCard key={exp.id} exp={exp} idx={idx} />
           ))}
