@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SpidermanLogo } from '../../components/SpidermanLogo';
-import { track } from '@vercel/analytics';
+import { trackEvent } from '../../../lib/analytics';
 
 type CardImgStyle = {
   width: number;
@@ -179,7 +179,7 @@ export function IntroSection({ isMobile }: IntroSectionProps) {
                       download="Akshat_Rauthan_Resume.pdf"
                       onClick={(e) => {
                         e.stopPropagation();
-                        track('resume_download', { location: 'intro_grid_card' });
+                        trackEvent('resume_download', { location: 'intro_grid_card' });
                       }}
                       style={{
                         position: 'absolute',

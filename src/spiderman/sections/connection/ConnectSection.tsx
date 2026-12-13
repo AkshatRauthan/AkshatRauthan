@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HangingSpiderman } from './HangingSpiderman';
 import { ContactFormPanel } from './ContactFormPanel';
-import { track } from '@vercel/analytics';
+import { trackEvent } from '../../../lib/analytics';
 
 // ─── Web Strands SVG Background ──────────────────────────────────────────────
 function WebStrandsBg() {
@@ -104,7 +104,7 @@ function ComicCard({ href, label, value, bgColor }: ComicCardProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => track('outbound_social_click', { platform: label, username: value })}
+      onClick={() => trackEvent('outbound_social_click', { platform: label, username: value })}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -203,7 +203,7 @@ function ResumeCard({ resumeMeta, url }: ResumeCardProps) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => track('resume_preview', { location: 'connect_footer' })}
+          onClick={() => trackEvent('resume_preview', { location: 'connect_footer' })}
           style={{
             flex: 1,
             textAlign: 'center',
@@ -225,7 +225,7 @@ function ResumeCard({ resumeMeta, url }: ResumeCardProps) {
         <a
           href={url}
           download={`Akshat_Rauthan_Resume_v${resumeMeta.version}.pdf`}
-          onClick={() => track('resume_download', { location: 'connect_footer', version: resumeMeta.version })}
+          onClick={() => trackEvent('resume_download', { location: 'connect_footer', version: resumeMeta.version })}
           style={{
             flex: 1,
             textAlign: 'center',

@@ -1,7 +1,8 @@
 import Lenis from 'lenis';
 import { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import SpidermanPage from './Spiderman';
+import { initAnalytics, trackPageView } from './lib/analytics';
 
 const SpiderReveal = lazy(() => import('./components/SpiderReveal'));
 const NotFoundPage = lazy(() => import('./NotFoundPage'));
@@ -9,6 +10,20 @@ const NotFoundPage = lazy(() => import('./NotFoundPage'));
 const RouteLoader = () => (
   <div style={{ height: '100vh', background: '#07090d' }} />
 );
+
+function RouteAnalytics() {
+  const location = useLocation();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}`);
+  }, [location.pathname, location.search]);
+
+  return null;
+}
 
 function App() {
   useEffect(() => {
@@ -28,6 +43,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <RouteAnalytics />
       <Suspense fallback={<RouteLoader />}>
         <Routes>
           <Route path="/" element={<SpidermanPage />} />

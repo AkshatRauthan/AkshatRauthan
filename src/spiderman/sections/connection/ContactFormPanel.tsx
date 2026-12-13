@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { track } from '@vercel/analytics';
+import { trackEvent } from '../../../lib/analytics';
 
 interface ContactFormPanelProps {
   isMobile?: boolean;
@@ -139,7 +139,7 @@ export function ContactFormPanel({ isMobile }: ContactFormPanelProps) {
 
         // --- Play the web-shot sound effect ---
         playWebShotSound();
-        track('contact_form_submit', { status: 'success' });
+        trackEvent('contact_form_submit', { status: 'success' });
 
         setSent(true);
         setName('');
@@ -148,12 +148,12 @@ export function ContactFormPanel({ isMobile }: ContactFormPanelProps) {
         setTimeout(() => { setSent(false); }, 5000);
       } else {
         console.warn("[ConnectSection API FAILED] Web3Forms rejected: ", result.message);
-        track('contact_form_submit', { status: 'failed', reason: result.message || 'web3forms_error' });
+        trackEvent('contact_form_submit', { status: 'failed', reason: result.message || 'web3forms_error' });
         setErrorMsg(result.message || "Failed to send message. Please try again.");
       }
     } catch (err) {
       console.error("[ConnectSection EXCEPTION] Network or Server Failure: ", err);
-      track('contact_form_submit', { status: 'failed', reason: 'network_exception' });
+      trackEvent('contact_form_submit', { status: 'failed', reason: 'network_exception' });
       setErrorMsg("Network error. Please check your internet connection.");
     } finally {
       setIsSending(false);

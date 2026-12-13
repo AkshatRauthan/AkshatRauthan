@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Eye } from 'lucide-react';
-import { track } from '@vercel/analytics';
+import { trackEvent } from '../../../lib/analytics';
 import RevealCanvas from '../../components/RevealCanvas';
 import { SpidermanLogo } from '../../components/SpidermanLogo';
 
@@ -88,7 +88,7 @@ export function AboutSection({ isAboutUnmasked, setIsAboutUnmasked }: AboutSecti
               target="_blank"
               rel="noopener noreferrer"
               download="Akshat_Rauthan_Resume.pdf"
-              onClick={() => track('resume_download', { location: 'about_top_nav' })}
+              onClick={() => trackEvent('resume_download', { location: 'about_top_nav' })}
               className="sp-nav-link"
               style={{ textDecoration: 'none' }}
             >

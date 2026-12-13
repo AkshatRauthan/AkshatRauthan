@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { track } from '@vercel/analytics';
+import { observeSectionViews, trackEvent } from './lib/analytics';
 import { ProjectsSection, type ProjectCategory } from './spiderman/sections/projects/ProjectsSection';
 import { AboutSection, NAV_ITEMS } from './spiderman/sections/about/AboutSection';
 import { SpidermanLogo } from './spiderman/components/SpidermanLogo';
@@ -22,6 +22,17 @@ export default function SpidermanPage() {
   const [activeSection, setActiveSection] = useState<string>('sec-about');
   const projectsSectionRef = useRef<HTMLElement>(null);
   const projectsStickyTop = useStickyBottomOffset(projectsSectionRef);
+
+  useEffect(() => {
+    return observeSectionViews([
+      'sec-about',
+      'sec-experience',
+      'sec-work-experience',
+      'sec-projects',
+      'sec-skills',
+      'sec-connect',
+    ]);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -677,7 +688,7 @@ export default function SpidermanPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Akshat_Rauthan_Resume.pdf"
-                onClick={() => track('resume_download', { location: 'sticky_top_nav' })}
+                onClick={() => trackEvent('resume_download', { location: 'sticky_top_nav' })}
                 className="sp-nav-link"
                 style={{ textDecoration: 'none' }}
               >
@@ -702,7 +713,7 @@ export default function SpidermanPage() {
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
-              track('back_to_top_click');
+              trackEvent('back_to_top_click');
             }}
             aria-label="Scroll back to top"
             className="fixed bottom-6 right-6 z-[999] flex items-center justify-center cursor-pointer"
